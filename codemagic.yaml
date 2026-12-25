@@ -12,7 +12,7 @@ workflows:
       - name: Build unsigned iOS app
         script: |
           xcodebuild \
-            -project "$CM_BUILD_DIR/RCBControl-iOS/RCBControl.xcodeproj" \
+            -project "$CM_BUILD_DIR/RCBControl.xcodeproj" \
             -scheme "RCBControl" \
             -configuration Debug \
             -sdk iphoneos \
