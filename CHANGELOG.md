@@ -9,3 +9,7 @@
 - Ergänzt defensive DP/KLV-Erkennung und Rohwertanzeige ohne erfundene DPID-Namen.
 - Rohdatenexport enthält keine gespeicherten Schlüssel.
 - Kein PAIR, STATE_WRITE, Tuning oder Steuerbefehl.
+
+
+## Build-Fix (26.12.2026)
+- SwiftUI-Typfehler in der GPS-Geschwindigkeitskarte behoben: beide Zweige des `foregroundStyle`-Ternärs verwenden explizit `Color`.
