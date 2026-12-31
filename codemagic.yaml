@@ -1,14 +1,14 @@
 workflows:
   ios-ipa:
-    name: RCB Diagnose iOS IPA
+    name: RCB Diagnose - validated unsigned IPA
+    max_build_duration: 60
     environment:
       xcode: latest
     scripts:
-      - name: Build unsigned IPA archive
+      - name: Build and verify IPA bundle
         script: |
-          xcodebuild -project RCB_EV10K_iOS.xcodeproj -scheme RCBDiagnose -configuration Release -sdk iphoneos -archivePath build/RCBDiagnose.xcarchive CODE_SIGNING_ALLOWED=NO archive
-          mkdir -p build/Payload
-          cp -R build/RCBDiagnose.xcarchive/Products/Applications/RCBDiagnose.app build/Payload/
-          cd build && zip -r RCBDiagnose-unsigned.ipa Payload
+          bash ./build_unsigned_ipa.sh
     artifacts:
       - build/RCBDiagnose-unsigned.ipa
+      - build/xcodebuild.log
+      - build/ipa_contents.txt
