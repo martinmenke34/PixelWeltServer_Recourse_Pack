@@ -1,0 +1,14 @@
+workflows:
+  ios-ipa:
+    name: RCB Diagnose iOS IPA
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned IPA archive
+        script: |
+          xcodebuild -project RCB_EV10K_iOS.xcodeproj -scheme RCBDiagnose -configuration Release -sdk iphoneos -archivePath build/RCBDiagnose.xcarchive CODE_SIGNING_ALLOWED=NO archive
+          mkdir -p build/Payload
+          cp -R build/RCBDiagnose.xcarchive/Products/Applications/RCBDiagnose.app build/Payload/
+          cd build && zip -r RCBDiagnose-unsigned.ipa Payload
+    artifacts:
+      - build/RCBDiagnose-unsigned.ipa
